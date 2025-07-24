@@ -1,0 +1,2803 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oneclimate Knowledge Base</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+            color: #1f2937;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            padding: 1.25rem 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(34, 197, 94, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-brand {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #10b981, #059669, #0d9488);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .nav-brand i {
+            background: linear-gradient(135deg, #10b981, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.5rem;
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        /* Enhanced Notification Styles - Eco-Friendly */
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+            padding: 0.75rem;
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+        }
+        
+        .notification-icon:hover {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2));
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: scale(0);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid white;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+        }
+        
+        .notification-badge.show {
+            transform: scale(1);
+        }
+        
+        .inbox-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12), 0 15px 25px -8px rgba(16, 185, 129, 0.08);
+            width: 400px;
+            max-height: 550px;
+            overflow: hidden;
+            z-index: 1000;
+            transform: translateY(15px) scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            backdrop-filter: blur(20px);
+        }
+        
+        .inbox-dropdown.show {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .inbox-header {
+            padding: 1.25rem 1.75rem;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(5, 150, 105, 0.05));
+        }
+        
+        .inbox-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1e293b;
+        }
+        
+        .mark-all-read {
+            color: #10b981;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .mark-all-read:hover {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            transform: translateY(-1px);
+        }
+        
+        .notification-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .notification-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .notification-item:hover {
+            background: #f8fafc;
+        }
+        
+        .notification-item.unread {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(5, 150, 105, 0.03));
+            border-left: 4px solid #10b981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+        }
+        
+        .notification-item.unread::before {
+            content: '';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .notification-content {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .notification-icon-wrapper {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .notification-icon-wrapper.article {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: #047857;
+        }
+        
+        .notification-icon-wrapper.comment {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+        }
+        
+        .notification-icon-wrapper.like {
+            background: linear-gradient(135deg, #fecaca, #fca5a5);
+            color: #dc2626;
+        }
+        
+        .notification-icon-wrapper.system {
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            color: #4338ca;
+        }
+        
+        .notification-text {
+            flex: 1;
+        }
+        
+        .notification-message {
+            font-size: 0.875rem;
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+        
+        .notification-time {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+        
+        .notification-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .notification-btn {
+            padding: 0.25rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .notification-btn:hover {
+            background: #f3f4f6;
+        }
+        
+        .notification-btn.primary {
+            background: #6366f1;
+            color: white;
+            border-color: #6366f1;
+        }
+        
+        .notification-btn.primary:hover {
+            background: #5856eb;
+        }
+        
+        .empty-inbox {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+        
+        .empty-inbox i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.025em;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -4px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #10b981;
+            border: 2px solid #10b981;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline:hover {
+            background: #10b981;
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px -3px rgba(16, 185, 129, 0.3);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #0d9488 0%, #10b981 30%, #059669 70%, #047857 100%);
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"/><circle cx="800" cy="300" r="150" fill="url(%23a)"/><circle cx="600" cy="700" r="120" fill="url(%23a)"/></svg>') no-repeat center center;
+            background-size: cover;
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .advanced-search-wrapper {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 1.5rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+        }
+        
+        .search-btn, .filter-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            min-width: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .search-btn:hover, .filter-btn:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+        
+        .filter-btn {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+        }
+        
+        .filter-btn:hover {
+            background: linear-gradient(135deg, #4b5563, #374151);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .products-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .product-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            position: relative;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.15);
+        }
+        
+        .product-card:hover::before {
+            opacity: 1;
+        }
+        
+        .product-header {
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+        
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .product-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-count {
+            opacity: 0.9;
+        }
+        
+        .product-content {
+            padding: 2rem;
+        }
+        
+        .product-description {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .articles-section {
+            background: white;
+            padding: 4rem 2rem;
+        }
+        
+        .articles-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+        
+        .article-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .article-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.03) 0%, rgba(5, 150, 105, 0.03) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .article-card:hover {
+            border-color: #10b981;
+            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.15);
+            transform: translateY(-4px);
+        }
+        
+        .article-card:hover::before {
+            opacity: 1;
+        }
+        
+        .article-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .article-product {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: white;
+            margin-right: 1rem;
+        }
+        
+        .article-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .article-summary {
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+        
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 1rem;
+        }
+        
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            background: rgba(16, 185, 129, 0.05);
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        
+        .article-meta i {
+            color: #10b981;
+            font-size: 0.75rem;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .form-textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+        }
+        
+        .no-articles {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #64748b;
+        }
+        
+        /* Advanced Filters Styles */
+        .advanced-filters {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transform: translateY(-10px) scale(0.95);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+        }
+        
+        .advanced-filters.show {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .filters-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            align-items: end;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .filter-group label {
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.875rem;
+        }
+        
+        .filter-input, .filter-select {
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .filter-input:focus, .filter-select:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+        
+        .btn-filter {
+            padding: 0.75rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-filter.apply {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+        
+        .btn-filter.apply:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            transform: translateY(-1px);
+        }
+        
+        .btn-filter.clear {
+            background: #f3f4f6;
+            color: #6b7280;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .btn-filter.clear:hover {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-actions {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .advanced-search-wrapper {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-input {
+                width: 100%;
+            }
+            
+            .search-btn, .filter-btn {
+                width: 100%;
+            }
+            
+            .filters-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn-filter {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Comments Section Styles */
+        .article-comments-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e9ecef;
+        }
+        
+        .article-comments-section h3 {
+            color: #495057;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .add-comment-form {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .comment-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .comment-input-group textarea {
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            padding: 0.75rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .comment-input-group textarea:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .comment-input-group button {
+            align-self: flex-start;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .login-prompt {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .comments-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .loading-comments {
+            text-align: center;
+            color: #6c757d;
+            padding: 1rem;
+        }
+        
+        .comment-item {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+        
+        .comment-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .comment-content {
+            color: #212529;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comment-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .comment-delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .comment-delete-btn:hover {
+            background: #c82333;
+        }
+        
+        .no-comments {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 2rem;
+        }
+        
+        /* Toast Notification System */
+        .toast-container {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .toast {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #10b981;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 300px;
+            transform: translateX(400px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-left-color: #10b981;
+        }
+        
+        .toast.error {
+            border-left-color: #dc2626;
+        }
+        
+        .toast.info {
+            border-left-color: #3b82f6;
+        }
+        
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.875rem;
+        }
+        
+        .toast.success .toast-icon {
+            background: #10b981;
+        }
+        
+        .toast.error .toast-icon {
+            background: #dc2626;
+        }
+        
+        .toast.info .toast-icon {
+            background: #3b82f6;
+        }
+        
+        .toast-message {
+            flex: 1;
+            color: #374151;
+            font-weight: 500;
+        }
+        
+        .toast-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0;
+            transition: color 0.2s;
+        }
+        
+        .toast-close:hover {
+            color: #374151;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-book-open"></i>
+                Oneclimate Knowledge Base
+            </div>
+            <div class="nav-actions">
+                <div id="nav-guest" style="display: flex; gap: 1rem;">
+                    <button class="btn btn-outline" onclick="openLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i>
+                        เข้าสู่ระบบ
+                    </button>
+                    <button class="btn btn-primary" onclick="openRegisterModal()">
+                        <i class="fas fa-user-plus"></i>
+                        สมัครสมาชิก
+                    </button>
+                </div>
+                <div id="nav-user" style="display: none; gap: 1rem;">
+                    <span id="nav-user-name" class="nav-user-name">ผู้ใช้</span>
+                    
+                    <!-- Notification/Inbox Icon -->
+                    <div class="notification-icon" id="notificationIcon" onclick="toggleInbox()">
+                        <i class="fas fa-bell"></i>
+                        <div class="notification-badge" id="notificationBadge">3</div>
+                        <div class="inbox-dropdown" id="inboxDropdown">
+                            <div class="inbox-header">
+                                <div class="inbox-title">การแจ้งเตือน</div>
+                                <a href="#" class="mark-all-read" onclick="markAllAsRead()">อ่านทั้งหมด</a>
+                            </div>
+                            <div class="notification-list" id="notificationList">
+                                <!-- Notifications will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-outline" onclick="openCreateModal()">
+                        <i class="fas fa-plus"></i>
+                        สร้าง KM
+                    </button>
+                    <button class="btn btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        ออกจากระบบ
+                    </button>
+                    <button class="btn btn-primary" onclick="window.open('/admin.html', '_blank')">
+                        <i class="fas fa-cog"></i>
+                        Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ศูนย์รวมความรู้ Oneclimate</h1>
+            <p>ค้นหาและแบ่งปันความรู้เกี่ยวกับ Carbon Footprint, Carbon Receipt และข้อมูลทั่วไป</p>
+            <div class="search-container">
+                <div class="advanced-search-wrapper">
+                    <input type="text" class="search-input" placeholder="ค้นหาความรู้..." id="searchInput">
+                    <button class="search-btn" onclick="performSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="filter-btn" onclick="toggleAdvancedFilters()">
+                        <i class="fas fa-filter"></i>
+                    </button>
+                </div>
+                
+                <!-- Advanced Filters Panel -->
+                <div class="advanced-filters" id="advancedFilters">
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <label for="filterProduct">หมวดหมู่:</label>
+                            <select id="filterProduct" class="filter-select">
+                                <option value="">ทั้งหมด</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="filterAuthor">ผู้เขียน:</label>
+                            <input type="text" id="filterAuthor" class="filter-input" placeholder="ชื่อผู้เขียน">
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="filterDate">วันที่:</label>
+                            <select id="filterDate" class="filter-select">
+                                <option value="">ทั้งหมด</option>
+                                <option value="today">วันนี้</option>
+                                <option value="week">สัปดาห์นี้</option>
+                                <option value="month">เดือนนี้</option>
+                                <option value="year">ปีนี้</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="filterSort">เรียงตาม:</label>
+                            <select id="filterSort" class="filter-select">
+                                <option value="newest">ล่าสุด</option>
+                                <option value="oldest">เก่าสุด</option>
+                                <option value="popular">ยอดนิยม</option>
+                                <option value="title">ชื่อบทความ</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-actions">
+                            <button class="btn-filter apply" onclick="applyFilters()">
+                                <i class="fas fa-check"></i> ใช้งาน
+                            </button>
+                            <button class="btn-filter clear" onclick="clearFilters()">
+                                <i class="fas fa-times"></i> ล้าง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">หมวดหมู่ความรู้</h2>
+            <p class="section-subtitle">เลือกหมวดหมู่ที่คุณต้องการเรียนรู้</p>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="articles-section">
+        <div class="articles-container">
+            <div class="section-header">
+                <h2 class="section-title">บทความล่าสุด</h2>
+                <p class="section-subtitle">ความรู้และประสบการณ์จากทีมงาน Oneclimate</p>
+            </div>
+            <div class="articles-grid" id="articlesGrid">
+                <!-- Articles will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Article View Modal -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content article-modal-content">
+            <span class="close" onclick="closeArticleModal()">&times;</span>
+            <div id="articleModalContent">
+                <!-- Article content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>เข้าสู่ระบบ</h2>
+                <span class="close" onclick="closeLoginModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">อีเมล</label>
+                        <input type="email" class="form-input" id="loginEmail" required placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">รหัสผ่าน</label>
+                        <input type="password" class="form-input" id="loginPassword" required placeholder="รหัสผ่าน" autocomplete="current-password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            เข้าสู่ระบบ
+                        </button>
+                    </div>
+                    
+                    <div class="form-group text-center">
+                        <p>ยังไม่มีบัญชี? <a href="#" onclick="closeLoginModal(); openRegisterModal();">สมัครสมาชิก</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>สมัครสมาชิก</h2>
+                <span class="close" onclick="closeRegisterModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label class="form-label">ชื่อ</label>
+                        <input type="text" class="form-input" id="registerFirstName" required placeholder="ชื่อ">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">นามสกุล</label>
+                        <input type="text" class="form-input" id="registerLastName" required placeholder="นามสกุล">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">อีเมล</label>
+                        <input type="email" class="form-input" id="registerEmail" required placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">รหัสผ่าน</label>
+                        <input type="password" class="form-input" id="registerPassword" required placeholder="รหัสผ่านอย่างน้อย 6 ตัวอักษร" autocomplete="new-password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i>
+                            สมัครสมาชิก
+                        </button>
+                    </div>
+                    
+                    <div class="form-group text-center">
+                        <p>มีบัญชีแล้ว? <a href="#" onclick="closeRegisterModal(); openLoginModal();">เข้าสู่ระบบ</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Article Modal -->
+    <div class="modal" id="createModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>สร้างบทความใหม่</h2>
+                <button class="close-btn" onclick="closeCreateModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createForm">
+                    <div class="form-group">
+                        <label class="form-label">หัวข้อ</label>
+                        <input type="text" class="form-input" id="articleTitle" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">หมวดหมู่</label>
+                        <select class="form-select" id="articleProduct">
+                            <option value="">เลือกหมวดหมู่</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">สรุปย่อ</label>
+                        <input type="text" class="form-input" id="articleSummary" placeholder="สรุปสั้นๆ ของบทความ">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">เนื้อหา</label>
+                        <textarea class="form-textarea" id="articleContent" required placeholder="เขียนเนื้อหาบทความที่นี่..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">ระดับความสำคัญ</label>
+                        <select class="form-select" id="articleSeverity">
+                            <option value="low">ต่ำ</option>
+                            <option value="medium" selected>ปานกลาง</option>
+                            <option value="high">สูง</option>
+                            <option value="critical">วิกฤต</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            บันทึกบทความ
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border: none;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .article-modal-content {
+            max-width: 800px;
+            max-height: 90vh;
+        }
+        
+        .article-detail {
+            padding: 2rem;
+        }
+        
+        .article-detail-header h2 {
+            font-size: 2rem;
+            margin: 1rem 0;
+            color: #1e293b;
+        }
+        
+        .article-detail-product {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .article-detail-summary {
+            font-size: 1.125rem;
+            color: #64748b;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #6366f1;
+        }
+        
+        .article-detail-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            padding: 1rem 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        
+        .article-detail-meta i {
+            margin-right: 0.5rem;
+        }
+        
+        .article-detail-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #374151;
+            margin: 2rem 0;
+        }
+        
+        .article-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .btn-like {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f1f5f9;
+            color: #64748b;
+            border: 2px solid #e2e8f0;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .btn-like:hover {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fca5a5;
+            transform: translateY(-1px);
+        }
+        
+        .btn-like.liked {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #dc2626;
+            animation: heartBeat 0.6s ease-in-out;
+        }
+        
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.2); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.1); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        .nav-user-name {
+            color: #059669;
+            font-weight: 700;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-user-name:hover {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.15));
+            transform: translateY(-1px);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+    </style>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Global variables
+        let products = [];
+        let articles = [];
+        let allArticles = []; // Store original articles for filtering
+        let currentUser = null;
+        let authToken = null;
+        let websocket = null;
+        let reconnectAttempts = 0;
+        let maxReconnectAttempts = 5;
+        let currentFilters = {
+            search: '',
+            product: '',
+            author: '',
+            date: '',
+            sort: 'newest'
+        };
+        
+        // API Configuration
+        const API_BASE = 'http://192.168.20.10:9999/api';
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            loadProducts();
+            loadArticles();
+            
+            // Setup search on Enter key
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Setup form submissions
+            document.getElementById('createForm').addEventListener('submit', handleCreateSubmit);
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+        });
+        
+        // Load products
+        async function loadProducts() {
+            try {
+                const response = await fetch(`${API_BASE}/products`);
+                const data = await response.json();
+                
+                if (data.products) {
+                    products = data.products;
+                    displayProducts();
+                    populateProductSelect();
+                }
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+        
+        // Display products
+        function displayProducts() {
+            const grid = document.getElementById('productsGrid');
+            
+            grid.innerHTML = products.map(product => {
+                const icon = getProductIcon(product.name);
+                
+                return `
+                    <div class="product-card" onclick="filterByProduct(${product.id})">
+                        <div class="product-header" style="background: linear-gradient(135deg, ${product.colorCode}, ${product.colorCode}88);">
+                            <div class="product-icon">${icon}</div>
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-count">${product.articleCount} บทความ</div>
+                        </div>
+                        <div class="product-content">
+                            <div class="product-description">${product.description}</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" onclick="event.stopPropagation(); filterByProduct(${product.id})">
+                                    <i class="fas fa-eye"></i>
+                                    ดูบทความ
+                                </button>
+                                <button class="btn btn-outline" onclick="event.stopPropagation(); createForProduct(${product.id})">
+                                    <i class="fas fa-plus"></i>
+                                    สร้าง KM
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Get product icon
+        function getProductIcon(productName) {
+            const icons = {
+                'Carbon Footprint': '🌱',
+                'Carbon Receipt': '🧾',
+                'General': '📚'
+            };
+            return icons[productName] || '📖';
+        }
+        
+        // Load articles
+        async function loadArticles() {
+            try {
+                const response = await fetch(`${API_BASE}/articles`);
+                const data = await response.json();
+                
+                if (data.success && data.articles) {
+                    articles = data.articles;
+                    allArticles = [...data.articles]; // Store original copy
+                    displayArticles(articles);
+                }
+            } catch (error) {
+                console.error('Error loading articles:', error);
+                document.getElementById('articlesGrid').innerHTML = '<div class="no-articles">ไม่สามารถโหลดบทความได้</div>';
+            }
+        }
+        
+        // Display articles
+        function displayArticles(articlesToShow) {
+            const grid = document.getElementById('articlesGrid');
+            
+            if (!articlesToShow || articlesToShow.length === 0) {
+                grid.innerHTML = '<div class="no-articles">ไม่พบบทความ</div>';
+                return;
+            }
+            
+            grid.innerHTML = articlesToShow.map(article => `
+                <div class="article-card" onclick="viewArticle(${article.id})">
+                    <div class="article-header">
+                        ${article.productName ? `<span class="article-product" style="background-color: ${article.productColor}">${article.productName}</span>` : ''}
+                    </div>
+                    <h3 class="article-title">${article.title}</h3>
+                    ${article.summary ? `<p class="article-summary">${article.summary}</p>` : ''}
+                    <div class="article-meta">
+                        <span><i class="fas fa-user"></i> ${article.authorName}</span>
+                        <span><i class="fas fa-calendar"></i> ${formatDate(article.createdAt)}</span>
+                        <span><i class="fas fa-comments"></i> ${article.commentsCount || 0} ความคิดเห็น</span>
+                        <span><i class="fas fa-eye"></i> ${article.viewsCount || 0} ครั้ง</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('th-TH', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+        
+        // Filter by product
+        function filterByProduct(productId) {
+            // Set filter and apply
+            currentFilters.product = productId;
+            document.getElementById('filterProduct').value = productId;
+            
+            const filteredArticles = applyClientFilters(allArticles);
+            displayArticles(filteredArticles);
+            
+            // Scroll to articles section
+            document.querySelector('.articles-section').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Enhanced search with filters
+        async function performSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            currentFilters.search = query;
+            
+            if (!query && !hasActiveFilters()) {
+                displayArticles(allArticles);
+                return;
+            }
+            
+            try {
+                let filteredArticles = [...allArticles];
+                
+                // Apply search query
+                if (query) {
+                    const response = await fetch(`${API_BASE}/search`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ q: query })
+                    });
+                    
+                    const data = await response.json();
+                    if (data.results) {
+                        filteredArticles = data.results;
+                    }
+                }
+                
+                // Apply additional filters
+                filteredArticles = applyClientFilters(filteredArticles);
+                
+                displayArticles(filteredArticles);
+                document.querySelector('.articles-section').scrollIntoView({ behavior: 'smooth' });
+            } catch (error) {
+                console.error('Search error:', error);
+            }
+        }
+        
+        // Check if any filters are active
+        function hasActiveFilters() {
+            return currentFilters.product || currentFilters.author || currentFilters.date || currentFilters.sort !== 'newest';
+        }
+        
+        // Apply client-side filters
+        function applyClientFilters(articles) {
+            let filtered = [...articles];
+            
+            // Filter by product
+            if (currentFilters.product) {
+                filtered = filtered.filter(article => article.productId == currentFilters.product);
+            }
+            
+            // Filter by author
+            if (currentFilters.author) {
+                const authorQuery = currentFilters.author.toLowerCase();
+                filtered = filtered.filter(article => 
+                    article.authorName && article.authorName.toLowerCase().includes(authorQuery)
+                );
+            }
+            
+            // Filter by date
+            if (currentFilters.date) {
+                const now = new Date();
+                filtered = filtered.filter(article => {
+                    const articleDate = new Date(article.createdAt);
+                    
+                    switch(currentFilters.date) {
+                        case 'today':
+                            return articleDate.toDateString() === now.toDateString();
+                        case 'week':
+                            const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                            return articleDate >= weekAgo;
+                        case 'month':
+                            return articleDate.getMonth() === now.getMonth() && 
+                                   articleDate.getFullYear() === now.getFullYear();
+                        case 'year':
+                            return articleDate.getFullYear() === now.getFullYear();
+                        default:
+                            return true;
+                    }
+                });
+            }
+            
+            // Sort results
+            switch(currentFilters.sort) {
+                case 'oldest':
+                    filtered.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+                    break;
+                case 'popular':
+                    filtered.sort((a, b) => (b.viewsCount || 0) - (a.viewsCount || 0));
+                    break;
+                case 'title':
+                    filtered.sort((a, b) => a.title.localeCompare(b.title, 'th'));
+                    break;
+                case 'newest':
+                default:
+                    filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                    break;
+            }
+            
+            return filtered;
+        }
+        
+        // Toggle advanced filters panel
+        function toggleAdvancedFilters() {
+            const panel = document.getElementById('advancedFilters');
+            const button = document.querySelector('.filter-btn');
+            
+            panel.classList.toggle('show');
+            button.classList.toggle('active');
+        }
+        
+        // Apply filters
+        function applyFilters() {
+            // Get filter values
+            currentFilters.product = document.getElementById('filterProduct').value;
+            currentFilters.author = document.getElementById('filterAuthor').value.trim();
+            currentFilters.date = document.getElementById('filterDate').value;
+            currentFilters.sort = document.getElementById('filterSort').value;
+            
+            // Apply filters
+            performSearch();
+            
+            // Show feedback
+            showToast('✅ ใช้ตัวกรองเรียบร้อยแล้ว', 'success', 2000);
+        }
+        
+        // Clear all filters
+        function clearFilters() {
+            // Reset filter values
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterProduct').value = '';
+            document.getElementById('filterAuthor').value = '';
+            document.getElementById('filterDate').value = '';
+            document.getElementById('filterSort').value = 'newest';
+            
+            // Reset current filters
+            currentFilters = {
+                search: '',
+                product: '',
+                author: '',
+                date: '',
+                sort: 'newest'
+            };
+            
+            // Display all articles
+            displayArticles(allArticles);
+            
+            // Hide filters panel
+            const panel = document.getElementById('advancedFilters');
+            const button = document.querySelector('.filter-btn');
+            panel.classList.remove('show');
+            button.classList.remove('active');
+            
+            showToast('✅ ล้างตัวกรองเรียบร้อยแล้ว', 'info', 2000);
+        }
+        
+        // Open create modal
+        function openCreateModal() {
+            document.getElementById('createModal').style.display = 'block';
+        }
+        
+        // Close create modal
+        function closeCreateModal() {
+            document.getElementById('createModal').style.display = 'none';
+            document.getElementById('createForm').reset();
+        }
+        
+        // Create for specific product
+        function createForProduct(productId) {
+            openCreateModal();
+            document.getElementById('articleProduct').value = productId;
+        }
+        
+        // Populate product select
+        function populateProductSelect() {
+            const select = document.getElementById('articleProduct');
+            const filterSelect = document.getElementById('filterProduct');
+            
+            const options = '<option value="">เลือกหมวดหมู่</option>' +
+                products.map(product => `<option value="${product.id}">${product.name}</option>`).join('');
+            
+            select.innerHTML = options;
+            if (filterSelect) {
+                filterSelect.innerHTML = '<option value="">ทั้งหมด</option>' +
+                    products.map(product => `<option value="${product.id}">${product.name}</option>`).join('');
+            }
+        }
+        
+        // Check authentication status
+        async function checkAuthStatus() {
+            authToken = localStorage.getItem('authToken');
+            if (authToken) {
+                try {
+                    const response = await fetch(`${API_BASE}/auth/verify`, {
+                        headers: {
+                            'Authorization': `Bearer ${authToken}`
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.success) {
+                            currentUser = data.user;
+                            updateNavigation();
+                            
+                            // Initialize WebSocket for real-time notifications
+                            initializeWebSocket();
+                            return;
+                        }
+                    }
+                } catch (error) {
+                    console.error('Auth check failed:', error);
+                }
+                
+                // Clear invalid token
+                localStorage.removeItem('authToken');
+                authToken = null;
+            }
+            
+            updateNavigation();
+        }
+        
+        // Update navigation based on auth status
+        function updateNavigation() {
+            const guestNav = document.getElementById('nav-guest');
+            const userNav = document.getElementById('nav-user');
+            const userName = document.getElementById('nav-user-name');
+            
+            if (currentUser) {
+                guestNav.style.display = 'none';
+                userNav.style.display = 'flex';
+                userName.textContent = currentUser.firstName + ' ' + currentUser.lastName;
+                
+                // Initialize notifications when user logs in
+                if (authToken) {
+                    loadUnreadCount();
+                }
+            } else {
+                guestNav.style.display = 'flex';
+                userNav.style.display = 'none';
+            }
+        }
+        
+        // Login functions
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('loginForm').reset();
+        }
+        
+        // Register functions
+        function openRegisterModal() {
+            document.getElementById('registerModal').style.display = 'block';
+        }
+        
+        function closeRegisterModal() {
+            document.getElementById('registerModal').style.display = 'none';
+            document.getElementById('registerForm').reset();
+        }
+        
+        // Handle login
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const formData = {
+                email: document.getElementById('loginEmail').value,
+                password: document.getElementById('loginPassword').value
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    authToken = result.token;
+                    currentUser = result.user;
+                    localStorage.setItem('authToken', authToken);
+                    
+                    closeLoginModal();
+                    updateNavigation();
+                    
+                    // Initialize WebSocket for real-time notifications
+                    initializeWebSocket();
+                    showToast('✅ เข้าสู่ระบบสำเร็จ!', 'success');
+                } else {
+                    showToast('❌ ' + (result.message || 'เข้าสู่ระบบไม่สำเร็จ'), 'error');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showToast('❌ เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์', 'error');
+            }
+        }
+        
+        // Handle register
+        async function handleRegister(e) {
+            e.preventDefault();
+            
+            const formData = {
+                firstName: document.getElementById('registerFirstName').value,
+                lastName: document.getElementById('registerLastName').value,
+                email: document.getElementById('registerEmail').value,
+                password: document.getElementById('registerPassword').value
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    authToken = result.token;
+                    currentUser = result.user;
+                    localStorage.setItem('authToken', authToken);
+                    
+                    closeRegisterModal();
+                    updateNavigation();
+                    
+                    // Initialize WebSocket for real-time notifications
+                    initializeWebSocket();
+                    showToast('✅ สมัครสมาชิกสำเร็จ! ยินดีต้อนรับ ' + currentUser.firstName, 'success');
+                } else {
+                    showToast('❌ ' + (result.message || 'สมัครสมาชิกไม่สำเร็จ'), 'error');
+                }
+            } catch (error) {
+                console.error('Register error:', error);
+                showToast('❌ เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์', 'error');
+            }
+        }
+        
+        // Logout
+        function logout() {
+            // Close WebSocket connection
+            closeWebSocket();
+            
+            authToken = null;
+            currentUser = null;
+            localStorage.removeItem('authToken');
+            updateNavigation();
+            showToast('✅ ออกจากระบบเรียบร้อยแล้ว', 'info');
+        }
+        
+        // Handle create form submission
+        async function handleCreateSubmit(e) {
+            e.preventDefault();
+            
+            const formData = {
+                title: document.getElementById('articleTitle').value,
+                content: document.getElementById('articleContent').value,
+                summary: document.getElementById('articleSummary').value,
+                product_id: document.getElementById('articleProduct').value || null,
+                severity_level: document.getElementById('articleSeverity').value,
+                status: 'published'
+            };
+            
+            try {
+                // Require authentication for article creation
+                if (!authToken) {
+                    alert('❌ กรุณาเข้าสู่ระบบก่อนสร้างบทความ');
+                    return;
+                }
+                
+                let endpoint = `${API_BASE}/articles`;
+                let headers = { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                };
+                
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    closeCreateModal();
+                    loadArticles(); // Reload articles
+                    loadProducts(); // Reload products to update counts
+                    showToast('✅ บทความถูกสร้างเรียบร้อยแล้ว!', 'success');
+                } else {
+                    showToast('❌ เกิดข้อผิดพลาด: ' + (result.message || 'ไม่สามารถสร้างบทความได้'), 'error');
+                }
+            } catch (error) {
+                console.error('Error creating article:', error);
+                showToast('❌ เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์', 'error');
+            }
+        }
+        
+        // View article
+        async function viewArticle(articleId) {
+            try {
+                const response = await fetch(`${API_BASE}/articles/${articleId}`);
+                const data = await response.json();
+                
+                if (data.success && data.article) {
+                    showArticleModal(data.article);
+                } else {
+                    alert('ไม่สามารถโหลดบทความได้');
+                }
+            } catch (error) {
+                console.error('Error loading article:', error);
+                alert('เกิดข้อผิดพลาดในการโหลดบทความ');
+            }
+        }
+        
+        // Show article in modal
+        function showArticleModal(article) {
+            const modal = document.getElementById('articleModal');
+            const content = document.getElementById('articleModalContent');
+            
+            content.innerHTML = `
+                <div class="article-detail">
+                    <div class="article-detail-header">
+                        <div class="article-detail-product" style="background-color: ${article.productColor || '#6c757d'}">
+                            ${article.productName || 'General'}
+                        </div>
+                        <h2>${article.title}</h2>
+                        ${article.summary ? `<p class="article-detail-summary">${article.summary}</p>` : ''}
+                    </div>
+                    
+                    <div class="article-detail-meta">
+                        <span><i class="fas fa-user"></i> ${article.authorName || 'ระบบ'}</span>
+                        <span><i class="fas fa-calendar"></i> ${formatDate(article.createdAt)}</span>
+                        <span><i class="fas fa-eye"></i> ${article.viewsCount || 0} ครั้ง</span>
+                    </div>
+                    
+                    <div class="article-detail-content">
+                        ${article.content.replace(/\n/g, '<br>')}
+                    </div>
+                    
+                    <div class="article-actions">
+                        <button class="btn-like" onclick="likeArticle(${article.id})" id="likeBtn-${article.id}">
+                            <i class="fas fa-heart"></i>
+                            <span id="likeCount-${article.id}">${article.helpfulCount || 0}</span>
+                        </button>
+                        ${currentUser && article.authorId === currentUser.id ? `
+                            <button class="btn btn-danger" onclick="deleteArticle(${article.id})" style="background: #dc3545; color: white; margin-left: 0.5rem;">
+                                <i class="fas fa-trash"></i>
+                                ลบบทความ
+                            </button>
+                        ` : ''}
+                        <button class="btn btn-primary" onclick="closeArticleModal()">
+                            <i class="fas fa-times"></i>
+                            ปิด
+                        </button>
+                    </div>
+                    
+                    <!-- Comments Section -->
+                    <div class="article-comments-section">
+                        <h3><i class="fas fa-comments"></i> ความคิดเห็น</h3>
+                        
+                        <!-- Add Comment Form (only for logged in users) -->
+                        ${currentUser ? `
+                            <div class="add-comment-form">
+                                <div class="comment-input-group">
+                                    <textarea id="commentText-${article.id}" placeholder="แสดงความคิดเห็น..." rows="3"></textarea>
+                                    <button onclick="addComment(${article.id})" class="btn btn-success">
+                                        <i class="fas fa-paper-plane"></i>
+                                        ส่งความคิดเห็น
+                                    </button>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="login-prompt">
+                                <p><i class="fas fa-sign-in-alt"></i> กรุณาเข้าสู่ระบบเพื่อแสดงความคิดเห็น</p>
+                            </div>
+                        `}
+                        
+                        <!-- Comments List -->
+                        <div id="commentsList-${article.id}" class="comments-list">
+                            <div class="loading-comments">
+                                <i class="fas fa-spinner fa-spin"></i> กำลังโหลดความคิดเห็น...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+            
+            // Load comments for this article
+            loadComments(article.id);
+        }
+        
+        // Close article modal
+        function closeArticleModal() {
+            document.getElementById('articleModal').style.display = 'none';
+        }
+        
+        // Like article
+        async function likeArticle(articleId) {
+            try {
+                const response = await fetch(`${API_BASE}/articles/${articleId}/like`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Update like count display
+                    const countElement = document.getElementById(`likeCount-${articleId}`);
+                    if (countElement) {
+                        countElement.textContent = result.newCount;
+                    }
+                    
+                    // Visual feedback
+                    const likeBtn = document.getElementById(`likeBtn-${articleId}`);
+                    if (likeBtn) {
+                        likeBtn.classList.add('liked');
+                        setTimeout(() => {
+                            likeBtn.classList.remove('liked');
+                        }, 1000);
+                    }
+                } else {
+                    alert(result.message || 'ไม่สามารถกดไลค์ได้');
+                }
+            } catch (error) {
+                console.error('Error liking article:', error);
+                alert('เกิดข้อผิดพลาดในการกดไลค์');
+            }
+        }
+        
+        // ============ ARTICLE MANAGEMENT ============
+        
+        // Delete article (author only)
+        async function deleteArticle(articleId) {
+            if (!confirm('คุณแน่ใจหรือไม่ที่จะลบบทความนี้? การกระทำนี้ไม่สามารถย้อนกลับได้')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/articles/${articleId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showToast('✅ ลบบทความสำเร็จ', 'success');
+                    closeArticleModal();
+                    loadArticles(); // Reload articles list
+                } else {
+                    showToast('❌ ' + (result.message || 'ไม่สามารถลบบทความได้'), 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting article:', error);
+                showToast('❌ เกิดข้อผิดพลาดในการลบบทความ', 'error');
+            }
+        }
+        
+        // ============ COMMENTS SYSTEM ============
+        
+        // Load comments for article
+        async function loadComments(articleId) {
+            const commentsList = document.getElementById(`commentsList-${articleId}`);
+            
+            try {
+                const response = await fetch(`${API_BASE}/articles/${articleId}/comments`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const result = await response.json();
+                
+                if (result.success && result.data) {
+                    if (result.data.length === 0) {
+                        commentsList.innerHTML = `
+                            <div class="no-comments">
+                                <i class="fas fa-comment-slash"></i>
+                                <p>ยังไม่มีความคิดเห็น</p>
+                            </div>
+                        `;
+                    } else {
+                        commentsList.innerHTML = result.data.map(comment => `
+                            <div class="comment-item">
+                                <div class="comment-header">
+                                    <div>
+                                        <span class="comment-author">${comment.user_name || 'ผู้ใช้'}</span>
+                                        <span class="comment-date">${formatDate(comment.created_at)}</span>
+                                    </div>
+                                    ${currentUser && (comment.user_id === currentUser.id || currentUser.role === 'admin') ? `
+                                        <div class="comment-actions">
+                                            <button class="comment-delete-btn" onclick="deleteComment(${articleId}, ${comment.id})">
+                                                <i class="fas fa-trash"></i> ลบ
+                                            </button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                <div class="comment-content">${comment.content.replace(/\n/g, '<br>')}</div>
+                            </div>
+                        `).join('');
+                    }
+                } else {
+                    commentsList.innerHTML = `
+                        <div class="no-comments">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>ไม่สามารถโหลดความคิดเห็นได้</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading comments:', error);
+                commentsList.innerHTML = `
+                    <div class="no-comments">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>เกิดข้อผิดพลาดในการโหลดความคิดเห็น</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Add comment to article
+        async function addComment(articleId) {
+            const commentText = document.getElementById(`commentText-${articleId}`);
+            const content = commentText.value.trim();
+            
+            if (!content) {
+                alert('❌ กรุณาใส่ข้อความความคิดเห็น');
+                return;
+            }
+            
+            if (!authToken) {
+                alert('❌ กรุณาเข้าสู่ระบบก่อนแสดงความคิดเห็น');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/articles/${articleId}/comments`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ content })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    commentText.value = ''; // Clear input
+                    loadComments(articleId); // Reload comments
+                    loadArticles(); // Reload articles to update comment count
+                    
+                    // Show success message without alert
+                    showToast('✅ เพิ่มความคิดเห็นสำเร็จ', 'success');
+                } else {
+                    showToast('❌ ' + (result.message || 'ไม่สามารถเพิ่มความคิดเห็นได้'), 'error');
+                }
+            } catch (error) {
+                console.error('Error adding comment:', error);
+                showToast('❌ เกิดข้อผิดพลาดในการเพิ่มความคิดเห็น', 'error');
+            }
+        }
+        
+        // Delete comment
+        async function deleteComment(articleId, commentId) {
+            if (!confirm('คุณแน่ใจหรือไม่ที่จะลบความคิดเห็นนี้?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/articles/${articleId}/comments/${commentId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    loadComments(articleId); // Reload comments
+                    loadArticles(); // Reload articles to update comment count
+                    showToast('✅ ลบความคิดเห็นสำเร็จ', 'success');
+                } else {
+                    showToast('❌ ' + (result.message || 'ไม่สามารถลบความคิดเห็นได้'), 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting comment:', error);
+                showToast('❌ เกิดข้อผิดพลาดในการลบความคิดเห็น', 'error');
+            }
+        }
+        
+        // ============ INBOX/NOTIFICATION SYSTEM ============
+        
+        // Real notifications data (loaded from API)
+        let notifications = [];
+        
+        // Toggle inbox dropdown
+        function toggleInbox() {
+            const dropdown = document.getElementById('inboxDropdown');
+            const isVisible = dropdown.classList.contains('show');
+            
+            if (isVisible) {
+                dropdown.classList.remove('show');
+            } else {
+                dropdown.classList.add('show');
+                loadNotifications();
+            }
+        }
+        
+        // Load notifications from API
+        async function loadNotifications() {
+            const notificationList = document.getElementById('notificationList');
+            
+            try {
+                // Show loading state
+                notificationList.innerHTML = `
+                    <div class="empty-inbox">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <div>กำลังโหลด...</div>
+                    </div>
+                `;
+
+                const response = await fetch('/api/notifications', {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+
+                if (result.success && result.notifications) {
+                    notifications = result.notifications;
+                    
+                    if (notifications.length === 0) {
+                        notificationList.innerHTML = `
+                            <div class="empty-inbox">
+                                <i class="fas fa-inbox"></i>
+                                <div>ไม่มีการแจ้งเตือน</div>
+                                <small>การแจ้งเตือนใหม่จะปรากฏที่นี่</small>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    notificationList.innerHTML = notifications.map(notification => `
+                        <div class="notification-item ${notification.is_read ? '' : 'unread'}" onclick="handleNotificationClick(${notification.id})">
+                            <div class="notification-content">
+                                <div class="notification-icon-wrapper ${notification.type}">
+                                    <i class="fas ${getNotificationIcon(notification.type)}"></i>
+                                </div>
+                                <div class="notification-text">
+                                    <div class="notification-message">${notification.message}</div>
+                                    <div class="notification-time">${formatNotificationTime(notification.created_at)}</div>
+                                    ${notification.type === 'system' ? '' : `
+                                        <div class="notification-actions">
+                                            <button class="notification-btn primary" onclick="event.stopPropagation(); viewNotificationItem(${notification.id})">ดู</button>
+                                            <button class="notification-btn" onclick="event.stopPropagation(); markAsRead(${notification.id})">อ่านแล้ว</button>
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    updateNotificationBadge();
+                } else {
+                    notificationList.innerHTML = `
+                        <div class="empty-inbox">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>ไม่สามารถโหลดการแจ้งเตือนได้</div>
+                            <small>${result.message || 'เกิดข้อผิดพลาด'}</small>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+                notificationList.innerHTML = `
+                    <div class="empty-inbox">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>เกิดข้อผิดพลาดในการเชื่อมต่อ</div>
+                        <small>ลองใหม่อีกครั้ง</small>
+                    </div>
+                `;
+            }
+        }
+        
+        // Format notification time from ISO string
+        function formatNotificationTime(isoString) {
+            const date = new Date(isoString);
+            const now = new Date();
+            const diff = now - date;
+            
+            const seconds = Math.floor(diff / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+            
+            if (seconds < 60) return 'เมื่อสักครู่';
+            if (minutes < 60) return `${minutes} นาทีที่แล้ว`;
+            if (hours < 24) return `${hours} ชั่วโมงที่แล้ว`;
+            return `${days} วันที่แล้ว`;
+        }
+        
+        // Get notification icon based on type
+        function getNotificationIcon(type) {
+            const icons = {
+                'article': 'fa-newspaper',
+                'comment': 'fa-comment',
+                'like': 'fa-heart',
+                'system': 'fa-cog'
+            };
+            return icons[type] || 'fa-bell';
+        }
+        
+        // Handle notification click
+        function handleNotificationClick(notificationId) {
+            const notification = notifications.find(n => n.id === notificationId);
+            if (notification) {
+                markAsRead(notificationId);
+                
+                // Close dropdown
+                document.getElementById('inboxDropdown').classList.remove('show');
+                
+                // Handle different notification types
+                if (notification.articleId && notification.type !== 'system') {
+                    // Open article modal or redirect to article
+                    viewArticleFromNotification(notification.articleId);
+                }
+            }
+        }
+        
+        // View article from notification
+        async function viewArticleFromNotification(articleId) {
+            try {
+                // This would normally fetch the article by ID
+                // For now, we'll just show an alert
+                alert(`กำลังเปิดบทความ ID: ${articleId}`);
+                
+                // In a real implementation, you would:
+                // const article = await loadArticleById(articleId);
+                // showArticleModal(article);
+            } catch (error) {
+                console.error('Error loading article from notification:', error);
+                alert('ไม่สามารถเปิดบทความได้');
+            }
+        }
+        
+        // View notification item
+        function viewNotificationItem(notificationId) {
+            const notification = notifications.find(n => n.id === notificationId);
+            if (notification && notification.articleId) {
+                viewArticleFromNotification(notification.articleId);
+            }
+        }
+        
+        // Mark single notification as read
+        async function markAsRead(notificationId) {
+            try {
+                const response = await fetch(`/api/notifications/${notificationId}/read`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Update local notification state
+                    const notification = notifications.find(n => n.id === notificationId);
+                    if (notification) {
+                        notification.is_read = true;
+                    }
+                    
+                    // Reload notifications to reflect changes
+                    loadNotifications();
+                } else {
+                    console.error('Failed to mark notification as read:', result.message);
+                }
+            } catch (error) {
+                console.error('Error marking notification as read:', error);
+            }
+        }
+        
+        // Mark all notifications as read
+        async function markAllAsRead() {
+            try {
+                const response = await fetch('/api/notifications/read-all', {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Update local notification states
+                    notifications.forEach(notification => {
+                        notification.is_read = true;
+                    });
+                    
+                    // Reload notifications to reflect changes
+                    loadNotifications();
+                } else {
+                    console.error('Failed to mark all notifications as read:', result.message);
+                }
+            } catch (error) {
+                console.error('Error marking all notifications as read:', error);
+            }
+        }
+        
+        // Update notification badge count
+        function updateNotificationBadge() {
+            const badge = document.getElementById('notificationBadge');
+            const unreadCount = notifications.filter(n => !n.is_read).length;
+            
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.classList.add('show');
+            } else {
+                badge.classList.remove('show');
+            }
+        }
+        
+        // Load unread notification count from API
+        async function loadUnreadCount() {
+            try {
+                const response = await fetch('/api/notifications/unread-count', {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const badge = document.getElementById('notificationBadge');
+                    const unreadCount = result.unreadCount;
+                    
+                    if (unreadCount > 0) {
+                        badge.textContent = unreadCount;
+                        badge.classList.add('show');
+                    } else {
+                        badge.classList.remove('show');
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading unread count:', error);
+            }
+        }
+        
+        // Initialize notifications on page load
+        function initializeNotifications() {
+            // Load unread count immediately if user is logged in
+            if (authToken) {
+                loadUnreadCount();
+                
+                // Periodically refresh unread count every 30 seconds
+                setInterval(() => {
+                    if (authToken) {
+                        loadUnreadCount();
+                    }
+                }, 30000);
+            }
+        }
+        
+        // Close inbox when clicking outside
+        document.addEventListener('click', function(event) {
+            const notificationIcon = document.getElementById('notificationIcon');
+            const inboxDropdown = document.getElementById('inboxDropdown');
+            
+            if (!notificationIcon.contains(event.target) && !inboxDropdown.contains(event.target)) {
+                inboxDropdown.classList.remove('show');
+            }
+        });
+        
+        // ============ TOAST NOTIFICATION SYSTEM ============
+        
+        function showToast(message, type = 'info', duration = 4000) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = getToastIcon(type);
+            
+            toast.innerHTML = `
+                <div class="toast-icon">
+                    <i class="fas ${icon}"></i>
+                </div>
+                <div class="toast-message">${message}</div>
+                <button class="toast-close" onclick="removeToast(this.parentElement)">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Show toast with animation
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
+            
+            // Auto remove after duration
+            setTimeout(() => {
+                removeToast(toast);
+            }, duration);
+        }
+        
+        function getToastIcon(type) {
+            const icons = {
+                'success': 'fa-check',
+                'error': 'fa-exclamation',
+                'info': 'fa-info',
+                'warning': 'fa-exclamation-triangle'
+            };
+            return icons[type] || 'fa-info';
+        }
+        
+        function removeToast(toast) {
+            toast.classList.remove('show');
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.parentElement.removeChild(toast);
+                }
+            }, 400);
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('createModal');
+            if (event.target === modal) {
+                closeCreateModal();
+            }
+        }
+        
+        // ============ WEBSOCKET REAL-TIME NOTIFICATIONS ============
+        
+        function initializeWebSocket() {
+            if (!authToken) return;
+            
+            try {
+                // Note: WebSocket server would need to be implemented on backend
+                // For now, we'll simulate real-time with enhanced polling
+                console.log('WebSocket would be initialized here');
+                
+                // Enhanced polling for real-time feel
+                setInterval(() => {
+                    if (authToken && currentUser) {
+                        loadUnreadCount();
+                        
+                        // Periodically refresh articles for new content
+                        if (Math.random() < 0.1) { // 10% chance each poll
+                            loadArticles();
+                        }
+                    }
+                }, 5000); // Poll every 5 seconds
+                
+                showToast('🔔 เชื่อมต่อระบบการแจ้งเตือนสำเร็จ', 'info', 3000);
+                
+            } catch (error) {
+                console.error('Real-time system initialization error:', error);
+                // Fallback to normal polling
+                initializeNotifications();
+            }
+        }
+        
+        function closeWebSocket() {
+            console.log('Closing real-time connection');
+        }
+        
+        // Initialize notifications when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeNotifications();
+        });
+    </script>
+</body>
+</html>

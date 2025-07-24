@@ -1,0 +1,121 @@
+# Sensitive files - DO NOT UPLOAD TO GITHUB
+# Project memory and configuration files with sensitive data
+CLAUDE.md
+CLAUDE-KM-BASE.md
+PROJECT_CONTEXT.md
+PROJECT_CONTEXT-KM-BASE.md
+SESSION_HANDOVER.md
+SESSION_HANDOVER-KM-BASE.md
+PROJECT_DEVELOPMENT_LOG.md
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.development
+
+# Database files with sensitive data
+*.sql
+
+# Logs and runtime files
+logs/
+*.log
+*.log.*
+uploads/
+test-upload.txt
+
+# Backup and checkpoint directories
+backup_before_rollback_*/
+checkpoints/
+*.backup
+
+# Configuration files with server details
+*.conf
+km-base
+km-base-new
+
+# Scripts with server credentials
+*.sh
+deploy.sh
+setup*.sh
+test*.sh
+sync*.sh
+fix*.sh
+copy*.sh
+health*.sh
+install*.sh
+auto*.sh
+create*.sh
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Production and server files
+ecosystem.config.js
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env
+.venv
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Test reports and documentation with sensitive info
+website_test_report.html
+DEPLOYMENT_SUCCESS_REPORT.md
+COMMENT_LIKE_STATUS.md
+USER_MANUAL.md
+QUICK_REFERENCE.md
+README-commands.md
+INSTALL.md
+LOG_UPDATE_TEMPLATE.md
+ADVANCED_FEATURES_ROADMAP.md
+
+# HTML files with sensitive data (production versions)
+index-*.html
+index_*.html
+production_current.html
+admin.html
+test-frontend.html
+
+# JavaScript files with sensitive configurations
+km-app.js
+km-api.js
+add-sample-articles.js
+product-display-fix.js
+reset-admin-password.js
+setup-db-via-api.js
+migrate-km.js
+run-migration.js
+
+# Python policy files
+One_Climate_Deploy_Policy.py
+
+# Temporary and cache files
+*.tmp
+*.temp
+.cache/
