@@ -1,6 +1,11 @@
-# Knowledge Management Base (KM-Base)
+# 🌱 KM-Base - Secure Knowledge Management System
 
-🌱 **A modern, eco-friendly knowledge management system built with Node.js and PostgreSQL**
+[![Security Status](https://img.shields.io/badge/security-hardened-green.svg)](https://github.com/security)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node.js-18%2B-brightgreen.svg)](https://nodejs.org/)
+[![PostgreSQL](https://img.shields.io/badge/postgresql-12%2B-blue.svg)](https://postgresql.org/)
+
+A modern, secure knowledge management platform built with Node.js, PostgreSQL, and vanilla JavaScript. Features article management, knowledge base creation, user authentication, and real-time collaboration.
 
 ## 📋 Overview
 
@@ -59,8 +64,9 @@ KM-Base is a comprehensive knowledge management platform designed for organizati
 
 3. **Configure Environment**
    ```bash
-   cp .env.template .env
+   cp .env.example .env
    # Edit .env with your database credentials and configuration
+   # IMPORTANT: Never commit the .env file to version control
    ```
 
 4. **Setup Database**
@@ -117,7 +123,9 @@ km-base/
 
 ### Environment Variables
 
-Copy `backend/.env.template` to `backend/.env` and configure:
+Copy `.env.example` to `.env` and configure:
+
+**🔒 Security Note**: Never commit real `.env` files. Only `.env.example` should be version controlled.
 
 ```env
 # Server Configuration
@@ -142,14 +150,43 @@ BCRYPT_SALT_ROUNDS=12
 
 ## 🔐 Security Features
 
-- **Authentication**: JWT-based authentication system
-- **Authorization**: Role-based access control
-- **Input Validation**: Comprehensive input sanitization
-- **XSS Protection**: HTML sanitization for user content
-- **Rate Limiting**: API endpoint protection
-- **CORS**: Configurable cross-origin resource sharing
-- **Security Headers**: Helmet.js for security headers
-- **Password Security**: bcrypt with configurable salt rounds
+### Built-in Security
+- **🛡️ Input Sanitization**: All user input is sanitized using `sanitize-html`
+- **🔐 JWT Authentication**: Secure token-based authentication with configurable expiration
+- **🔒 Password Security**: bcrypt with 12 salt rounds for password hashing
+- **🚫 SQL Injection**: Parameterized queries throughout the application
+- **🌐 CORS Protection**: Configurable cross-origin resource sharing policies
+- **⚠️ Rate Limiting**: Prevent abuse with rate limiting middleware
+- **🔗 XSS Protection**: HTML sanitization for user-generated content
+- **📋 Role-based Access**: Admin, editor, and user roles with appropriate permissions
+
+### Security Tools & Scanning
+- **🔍 Gitleaks**: Automated secret detection and scanning
+- **🪝 Pre-commit Hooks**: Prevent sensitive data from being committed
+- **🛡️ Security Baseline**: Comprehensive `.secrets.baseline` for secret management
+- **📝 ESLint Security**: Code linting with security-focused rules
+- **🔄 Regular Audits**: Automated dependency vulnerability scanning
+
+### Security Configuration Files
+- `.gitleaks.toml` - Secret scanning configuration
+- `.pre-commit-config.yaml` - Pre-commit security hooks
+- `.secrets.baseline` - Security baseline for secret detection
+- `.env.example` - Secure environment template (no real secrets)
+
+### Security Commands
+```bash
+# Run comprehensive security scan
+gitleaks detect --config .gitleaks.toml
+
+# Install security hooks
+pre-commit install
+
+# Run security audit
+npm audit
+
+# Check for outdated dependencies
+npm outdated
+```
 
 ## 📚 API Documentation
 

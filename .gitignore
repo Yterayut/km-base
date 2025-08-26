@@ -1,5 +1,82 @@
-# Sensitive files - DO NOT UPLOAD TO GITHUB
-# Project memory and configuration files with sensitive data
+# ================================
+# COMPREHENSIVE SECURITY .GITIGNORE
+# km-base Knowledge Management System
+# ================================
+
+# ================================
+# CRITICAL SECURITY - NEVER COMMIT
+# ================================
+
+# Environment files (ALL variations)
+.env*
+!.env.example
+!.env.template
+.env.local
+.env.development
+.env.staging
+.env.production
+
+# Credentials and API keys
+**/credentials.*
+**/*credentials*
+**/*secrets*
+**/*private*
+**/*secret*
+config/secrets.js
+config/credentials.js
+.api_keys
+*.apikey
+api_keys.json
+tokens.json
+
+# SSH keys and certificates (ALL types)
+*.pem
+*.key
+*.crt
+*.cert
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+ssh_keys/
+.ssh/
+*.rsa
+*.dsa
+*.ecdsa
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+
+# Database dumps and backups
+*.sql
+!database/init.sql
+!database/schema.sql
+*.sql.gz
+*.db
+*.sqlite
+*.sqlite3
+dump.sql
+backup.sql
+db_backup*
+database_export*
+*.dump
+
+# Cloud provider credentials
+.aws/
+.azure/
+.gcp/
+gcloud/
+aws-credentials
+azure-credentials
+gcp-credentials
+
+# ================================
+# PROJECT SENSITIVE DATA
+# ================================
+
+# Project memory files with sensitive data
 CLAUDE.md
 CLAUDE-KM-BASE.md
 PROJECT_CONTEXT.md
@@ -7,102 +84,200 @@ PROJECT_CONTEXT-KM-BASE.md
 SESSION_HANDOVER.md
 SESSION_HANDOVER-KM-BASE.md
 PROJECT_DEVELOPMENT_LOG.md
+DEPLOYMENT_SUCCESS_REPORT.md
 
-# Environment files
-.env
-.env.local
-.env.production
-.env.development
+# Server configuration files
+*.conf
+!nginx.conf.example
+km-base
+km-base-new
+ecosystem.config.js
+!ecosystem.config.js.example
 
-# Database files with sensitive data
-*.sql
-
-# Logs and runtime files
-logs/
-*.log
-*.log.*
-uploads/
-test-upload.txt
+# Shell scripts with credentials
+*.sh
+!setup.example.sh
+!install.example.sh
 
 # Backup and checkpoint directories
 backup_before_rollback_*/
 checkpoints/
 *.backup
+backup*/
+*backup*
 
-# Configuration files with server details
-*.conf
-km-base
-km-base-new
+# ================================
+# BUILD AND RUNTIME
+# ================================
 
-# Scripts with server credentials
-*.sh
-deploy.sh
-setup*.sh
-test*.sh
-sync*.sh
-fix*.sh
-copy*.sh
-health*.sh
-install*.sh
-auto*.sh
-create*.sh
-
-# Node.js
+# Node.js dependencies
 node_modules/
+jspm_packages/
+
+# npm and yarn
+.npm
+.npmrc
+.yarn-integrity
+yarn-error.log
+.yarn/
+.pnp.*
+.pnpm-debug.log*
+.pnpm/
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+.vercel/
+.webpack/
+
+# ================================
+# LOGS AND MONITORING
+# ================================
+
+# Log files (ALL types)
+logs/
+*.log
+*.log.*
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-package-lock.json
+lerna-debug.log*
+.pnpm-debug.log*
+.pm2/
+combined.log
+error.log
+access.log
+application.log
+out.log
+err.log
 
-# Production and server files
-ecosystem.config.js
+# Runtime and cache
+pids
+*.pid
+*.seed
+*.pid.lock
+coverage/
+*.lcov
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+.rpt2_cache/
 
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
-venv/
-.env
-.venv
+# ================================
+# UPLOADS AND USER DATA
+# ================================
 
-# IDE and editor files
+# Upload directories
+uploads/
+temp-uploads/
+public/uploads/
+test-upload.txt
+*.uploaded
+
+# ================================
+# DEVELOPMENT TOOLS
+# ================================
+
+# IDEs and editors
 .vscode/
+!.vscode/settings.json.example
 .idea/
+*.iws
+*.iml
+*.ipr
+*.sublime-workspace
+*.sublime-project
+
+# Editor temporary files
 *.swp
 *.swo
+*.swn
 *~
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+Session.vim
+Sessionx.vim
+.netrwhist
+tags
+[._]*.un~
 
-# OS generated files
+# ================================
+# OPERATING SYSTEMS
+# ================================
+
+# macOS
 .DS_Store
 .DS_Store?
+.AppleDouble
+.LSOverride
+Icon?
 ._*
+.DocumentRevisions-V100
+.fseventsd
 .Spotlight-V100
+.TemporaryItems
 .Trashes
-ehthumbs.db
+.VolumeIcon.icns
+
+# Windows
 Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
 
-# Test reports and documentation with sensitive info
-website_test_report.html
-DEPLOYMENT_SUCCESS_REPORT.md
-COMMENT_LIKE_STATUS.md
-USER_MANUAL.md
-QUICK_REFERENCE.md
-README-commands.md
-INSTALL.md
-LOG_UPDATE_TEMPLATE.md
-ADVANCED_FEATURES_ROADMAP.md
+# Linux
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
 
-# HTML files with sensitive data (production versions)
+# ================================
+# INFRASTRUCTURE AS CODE
+# ================================
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+terraform.tfvars.json
+*.tfplan
+*.tfplan.json
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Kubernetes secrets
+*-secrets.yaml
+*-secret.yaml
+
+# ================================
+# PROJECT SPECIFIC FILES
+# ================================
+
+# HTML files with sensitive configurations
 index-*.html
 index_*.html
+!index.html
 production_current.html
 admin.html
 test-frontend.html
+test_enhanced_ui.html
+website_test_report.html
 
-# JavaScript files with sensitive configurations
+# JavaScript files with sensitive data
 km-app.js
 km-api.js
 add-sample-articles.js
@@ -112,10 +287,64 @@ setup-db-via-api.js
 migrate-km.js
 run-migration.js
 
-# Python policy files
+# Python files with sensitive data
 One_Climate_Deploy_Policy.py
 
-# Temporary and cache files
+# Documentation with sensitive info
+USER_MANUAL.md
+QUICK_REFERENCE.md
+README-commands.md
+INSTALL.md
+LOG_UPDATE_TEMPLATE.md
+ADVANCED_FEATURES_ROADMAP.md
+COMMENT_LIKE_STATUS.md
+
+# ================================
+# PYTHON SUPPORT
+# ================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+
+# ================================
+# SECURITY SCANNING
+# ================================
+
+# Security scan reports
+security-scan-*
+.secrets-baseline
+secrets-scan-report.*
+.pre-commit-config.yaml.backup
+
+# ================================
+# TEMPORARY AND MISC
+# ================================
+
+# Temporary files
 *.tmp
 *.temp
-.cache/
+temp/
+tmp/
+
+# Archive files
+*.zip
+*.tar.gz
+*.tar
+*.rar
+*.7z
+
+# Test files
+test_*.js
+test_*.html
+*_test.*
+
+# ================================
+# END OF SECURITY .GITIGNORE
+# ================================

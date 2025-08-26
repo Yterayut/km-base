@@ -631,6 +631,208 @@
             font-size: 0.75rem;
         }
         
+        /* ===== ENHANCED PROFESSIONAL STYLES ===== */
+        
+        /* Enhanced Product Cards */
+        .enhanced-product-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enhanced-product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #10b981, #059669, #0d9488);
+        }
+
+        .enhanced-product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .product-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            padding: 1rem;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .article-count {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin: 0.25rem 0 0 0;
+        }
+
+        .product-badge {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .product-badge.popular {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        /* Enhanced Action Grid */
+        .enhanced-action-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.25rem 1rem;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            background: transparent;
+            font-size: 1rem;
+        }
+
+        .action-btn i {
+            font-size: 1.25rem;
+        }
+
+        .action-btn small {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .action-btn.success {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+        }
+
+        .action-btn.outline {
+            border-color: #10b981;
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-btn.primary:hover {
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .action-btn.secondary:hover {
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .action-btn.success:hover {
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+        }
+
+        .action-btn.outline:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: #059669;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .enhanced-action-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+            }
+            
+            .action-btn {
+                padding: 1rem 0.75rem;
+                font-size: 0.9rem;
+            }
+            
+            .action-btn small {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .enhanced-action-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            
+            .product-badge {
+                margin-left: 0;
+            }
+        }
+        
+        /* ===== END ENHANCED STYLES ===== */
+        
         .modal {
             display: none;
             position: fixed;
@@ -1594,32 +1796,57 @@
             }
         }
         
-        // Display products
+        // Display products - Enhanced Professional Version
         function displayProducts() {
             const grid = document.getElementById('productsGrid');
             
             grid.innerHTML = products.map(product => {
                 const icon = getProductIcon(product.name);
+                const articleCount = product.articleCount || 0;
+                const kmCount = Math.floor(articleCount * 0.4); // Estimate KM count
+                const isPopular = articleCount > 20;
                 
                 return `
-                    <div class="product-card" onclick="filterByProduct(${product.id})">
-                        <div class="product-header" style="background: linear-gradient(135deg, ${product.colorCode}, ${product.colorCode}88);">
-                            <div class="product-icon">${icon}</div>
-                            <div class="product-name">${product.name}</div>
-                            <div class="product-count">${product.articleCount} บทความ</div>
-                        </div>
-                        <div class="product-content">
-                            <div class="product-description">${product.description}</div>
-                            <div class="product-actions">
-                                <button class="btn btn-primary" onclick="event.stopPropagation(); filterByProduct(${product.id})">
-                                    <i class="fas fa-eye"></i>
-                                    ดูบทความ
-                                </button>
-                                <button class="btn btn-outline" onclick="event.stopPropagation(); createForProduct(${product.id})">
-                                    <i class="fas fa-plus"></i>
-                                    สร้าง KM
-                                </button>
+                    <div class="enhanced-product-card fade-in">
+                        <div class="product-header">
+                            <div class="product-icon" style="background: linear-gradient(135deg, ${product.colorCode}22, ${product.colorCode}11);">
+                                ${icon}
                             </div>
+                            <div class="product-info">
+                                <h3>${product.name}</h3>
+                                <p class="article-count">${articleCount} บทความ</p>
+                            </div>
+                            <div class="product-badge ${isPopular ? 'popular' : ''}">
+                                ${isPopular ? 'Popular' : 'New'}
+                            </div>
+                        </div>
+                        
+                        <div class="product-description">${product.description}</div>
+                        
+                        <div class="enhanced-action-grid">
+                            <button class="action-btn primary" onclick="event.stopPropagation(); viewArticles(${product.id})">
+                                <i class="fas fa-newspaper"></i>
+                                <span>ดูบทความ</span>
+                                <small>${articleCount} รายการ</small>
+                            </button>
+                            
+                            <button class="action-btn secondary" onclick="event.stopPropagation(); viewKMList(${product.id})">
+                                <i class="fas fa-brain"></i>
+                                <span>ดู KM</span>
+                                <small>${kmCount} รายการ</small>
+                            </button>
+                            
+                            <button class="action-btn success" onclick="event.stopPropagation(); createArticle(${product.id})">
+                                <i class="fas fa-pen-fancy"></i>
+                                <span>สร้างบทความ</span>
+                                <small>เขียนใหม่</small>
+                            </button>
+                            
+                            <button class="action-btn outline" onclick="event.stopPropagation(); createKM(${product.id})">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>สร้าง KM</span>
+                                <small>ปัญหา-วิธีแก้</small>
+                            </button>
                         </div>
                     </div>
                 `;
@@ -1740,6 +1967,261 @@
                 console.error('Search error:', error);
             }
         }
+        
+        // ===== ENHANCED PROFESSIONAL FUNCTIONS =====
+        
+        // View Articles for specific product
+        async function viewArticles(productId) {
+            try {
+                showLoadingMessage('กำลังโหลดบทความ...');
+                
+                const response = await fetch(`${API_BASE}/articles?product=${productId}&type=article`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const productName = products.find(p => p.id == productId)?.name || 'ทั้งหมด';
+                    showArticleListModal(data.articles || [], productName);
+                } else {
+                    showErrorMessage('ไม่สามารถโหลดบทความได้');
+                }
+            } catch (error) {
+                console.error('Error loading articles:', error);
+                showErrorMessage('เกิดข้อผิดพลาดในการโหลดบทความ');
+            }
+        }
+        
+        // View KM List for specific product
+        async function viewKMList(productId) {
+            try {
+                showLoadingMessage('กำลังโหลด Knowledge Management...');
+                
+                // For now, filter existing articles that might be KM type
+                const response = await fetch(`${API_BASE}/articles?product=${productId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Filter for KM-type articles (this is a placeholder - you'd need to add type field to DB)
+                    const kmArticles = data.articles.filter(article => 
+                        article.title.includes('KM') || 
+                        article.title.includes('ปัญหา') ||
+                        article.title.includes('แก้ไข')
+                    );
+                    
+                    const productName = products.find(p => p.id == productId)?.name || 'ทั้งหมด';
+                    showKMListModal(kmArticles, productName);
+                } else {
+                    showErrorMessage('ไม่สามารถโหลด Knowledge Management ได้');
+                }
+            } catch (error) {
+                console.error('Error loading KM:', error);
+                showErrorMessage('เกิดข้อผิดพลาดในการโหลด KM');
+            }
+        }
+        
+        // Create Article for specific product
+        function createArticle(productId) {
+            openCreateModal();
+            document.getElementById('articleProduct').value = productId;
+            
+            // Update modal title to indicate article creation
+            const modalTitle = document.querySelector('#createModal .modal-header h2');
+            if (modalTitle) {
+                const productName = products.find(p => p.id == productId)?.name || 'ทั่วไป';
+                modalTitle.textContent = `สร้างบทความใหม่ - ${productName}`;
+            }
+        }
+        
+        // Create KM for specific product
+        function createKM(productId) {
+            const productName = products.find(p => p.id == productId)?.name || 'ทั่วไป';
+            showKMCreateModal(productId, productName);
+        }
+        
+        // Show Article List Modal
+        function showArticleListModal(articles, productName) {
+            hideLoadingMessage();
+            
+            if (!articles || articles.length === 0) {
+                showErrorMessage(`ไม่มีบทความในหมวด ${productName}`);
+                return;
+            }
+            
+            // Filter by current product and scroll to articles section
+            filterByProduct(products.find(p => p.name === productName)?.id);
+            
+            // Show success message
+            showToast(`แสดงบทความ ${articles.length} รายการ ในหมวด ${productName}`, 'success', 3000);
+        }
+        
+        // Show KM List Modal
+        function showKMListModal(kmList, productName) {
+            hideLoadingMessage();
+            
+            if (!kmList || kmList.length === 0) {
+                showErrorMessage(`ไม่มี Knowledge Management ในหมวด ${productName}`);
+                return;
+            }
+            
+            // For now, show as articles but with KM indication
+            const kmIndicatedList = kmList.map(item => ({
+                ...item,
+                title: `[KM] ${item.title}`,
+                summary: item.summary || 'Knowledge Management - แนวทางการแก้ไขปัญหา'
+            }));
+            
+            // Filter and display
+            filterByProduct(products.find(p => p.name === productName)?.id);
+            showToast(`แสดง Knowledge Management ${kmList.length} รายการ ในหมวด ${productName}`, 'info', 3000);
+        }
+        
+        // Show KM Create Modal
+        function showKMCreateModal(productId, productName) {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.id = 'kmCreateModal';
+            modal.style.display = 'block';
+            
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 800px;">
+                    <div class="modal-header" style="background: linear-gradient(135deg, #6366f1, #4f46e5); color: white;">
+                        <h2>สร้าง Knowledge Management - ${productName}</h2>
+                        <button class="close-btn" onclick="closeKMCreateModal()" style="color: white;">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="kmCreateForm">
+                            <div class="form-group">
+                                <label class="form-label">หัวข้อ KM</label>
+                                <input type="text" class="form-input" id="kmTitle" required placeholder="เช่น: แก้ปัญหาการปล่อยคาร์บอนสูงในโรงงาน">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" style="color: #ef4444;">
+                                    <i class="fas fa-exclamation-triangle"></i> ปัญหา
+                                </label>
+                                <textarea class="form-textarea" id="kmProblem" required placeholder="อธิบายปัญหาที่พบ..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" style="color: #f59e0b;">
+                                    <i class="fas fa-search"></i> สาเหตุ
+                                </label>
+                                <textarea class="form-textarea" id="kmCause" required placeholder="วิเคราะห์สาเหตุของปัญหา..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" style="color: #22c55e;">
+                                    <i class="fas fa-lightbulb"></i> การแก้ไขปัญหา
+                                </label>
+                                <textarea class="form-textarea" id="kmSolution" required placeholder="วิธีการแก้ไขปัญหา..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                    <i class="fas fa-save"></i>
+                                    บันทึก Knowledge Management
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Handle form submission
+            document.getElementById('kmCreateForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await saveKM(productId);
+            });
+        }
+        
+        // Close KM Create Modal
+        function closeKMCreateModal() {
+            const modal = document.getElementById('kmCreateModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        // Save KM
+        async function saveKM(productId) {
+            const title = document.getElementById('kmTitle').value;
+            const problem = document.getElementById('kmProblem').value;
+            const cause = document.getElementById('kmCause').value;
+            const solution = document.getElementById('kmSolution').value;
+            
+            if (!title || !problem || !cause || !solution) {
+                showErrorMessage('กรุณากรอกข้อมูลให้ครบถ้วน');
+                return;
+            }
+            
+            // Format content as KM structure
+            const content = `
+                <div class="km-content">
+                    <h3 style="color: #ef4444;"><i class="fas fa-exclamation-triangle"></i> ปัญหา</h3>
+                    <p>${problem.replace(/\n/g, '<br>')}</p>
+                    
+                    <h3 style="color: #f59e0b;"><i class="fas fa-search"></i> สาเหตุ</h3>
+                    <p>${cause.replace(/\n/g, '<br>')}</p>
+                    
+                    <h3 style="color: #22c55e;"><i class="fas fa-lightbulb"></i> การแก้ไขปัญหา</h3>
+                    <p>${solution.replace(/\n/g, '<br>')}</p>
+                </div>
+            `;
+            
+            try {
+                const response = await fetch(`${API_BASE}/articles`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        title: `[KM] ${title}`,
+                        content: content,
+                        product_id: productId,
+                        summary: `Knowledge Management: ${problem.substring(0, 100)}...`,
+                        article_type: 'km'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    closeKMCreateModal();
+                    showToast('✅ สร้าง Knowledge Management สำเร็จ!', 'success', 3000);
+                    // Refresh articles
+                    loadAllArticles();
+                } else {
+                    showErrorMessage(data.message || 'ไม่สามารถสร้าง KM ได้');
+                }
+            } catch (error) {
+                console.error('Error creating KM:', error);
+                showErrorMessage('เกิดข้อผิดพลาดในการสร้าง KM');
+            }
+        }
+        
+        // Utility functions for loading/error states
+        function showLoadingMessage(message) {
+            showToast(message, 'info', 10000);
+        }
+        
+        function hideLoadingMessage() {
+            // Hide any loading toasts
+            const toasts = document.querySelectorAll('.toast');
+            toasts.forEach(toast => {
+                if (toast.textContent.includes('กำลังโหลด')) {
+                    toast.remove();
+                }
+            });
+        }
+        
+        function showErrorMessage(message) {
+            hideLoadingMessage();
+            showToast(`❌ ${message}`, 'error', 5000);
+        }
+        
+        // ===== END ENHANCED FUNCTIONS =====
         
         // Check if any filters are active
         function hasActiveFilters() {

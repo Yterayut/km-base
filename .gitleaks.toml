@@ -1,0 +1,92 @@
+# Gitleaks Configuration for km-base Project
+# Comprehensive security scanning for secrets and sensitive data
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Global Allowlist"
+regexes = [
+    "process.env.NODE_ENV",
+    "process.env.PORT",
+    "process.env.HOST",
+]
+
+commits = [
+    # Add commit hashes here to ignore specific commits if needed
+]
+
+paths = [
+    '''.env.example''',
+    '''.env.template''',
+    '''README.md''',
+    '''package.json''',
+]
+
+[[rules]]
+description = "Database Passwords"
+id = "database-password"
+regex = '''(?i)(db_password|database_password|postgres_password|mysql_password|pwd|password)\s*[=:]\s*['""][^'""]{8,}['""]'''
+secretGroup = 4
+
+[[rules]]
+description = "JWT Secrets"
+id = "jwt-secret"
+regex = '''(?i)(jwt_secret|jwt_key|auth_secret)\s*[=:]\s*['""][^'""]{32,}['""]'''
+secretGroup = 4
+
+[[rules]]
+description = "API Keys"
+id = "api-keys"
+regex = '''(?i)(api_key|apikey|access_key|secret_key|private_key)\s*[=:]\s*['""][^'""]{16,}['""]'''
+secretGroup = 4
+
+[[rules]]
+description = "Server Credentials"
+id = "server-credentials"
+regex = '''(?i)(U8@1v3z#14|admin123|secure_password_123|one-climate|192\.168\.20\.10)'''
+
+[[rules]]
+description = "SSH Keys"
+id = "ssh-keys"
+regex = '''-----BEGIN [A-Z]+ PRIVATE KEY-----'''
+
+[[rules]]
+description = "AWS Keys"
+id = "aws-keys"
+regex = '''(A3T[A-Z0-9]|AKIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}'''
+
+[[rules]]
+description = "Database URLs"
+id = "database-urls"
+regex = '''(?i)(postgres|mysql|mongodb)://[^/\s'"]+:[^@\s'"]+@[^/\s'"]+'''
+
+[[rules]]
+description = "Email Credentials"
+id = "email-credentials"
+regex = '''(?i)(smtp_pass|email_password|mail_pass)\s*[=:]\s*['""][^'""]{8,}['""]'''
+
+[[rules]]
+description = "Generic Secrets"
+id = "generic-secrets"
+regex = '''(?i)(secret|password|pwd|pass|token|key)\s*[=:]\s*['""][a-zA-Z0-9!@#$%^&*()_+\-=\[\]{}|;:,.<>?]{12,}['""]'''
+
+[rules.allowlist]
+description = "Ignore example and template files"
+regexes = [
+    '''example_secret''',
+    '''your_secret_here''',
+    '''replace_with_''',
+    '''PLACEHOLDER''',
+    '''TODO:''',
+    '''FIXME:''',
+]
+
+paths = [
+    '''.env.example''',
+    '''.env.template''',
+    '''README.md''',
+    '''package.json''',
+    '''.*\.example\..*''',
+    '''.*\.template\..*''',
+]

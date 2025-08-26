@@ -6,7 +6,7 @@ const pool = new Pool({
     port: process.env.DB_PORT || 5432,
     database: process.env.DB_NAME || 'km_database',
     user: process.env.DB_USER || 'km_user',
-    password: process.env.DB_PASSWORD || 'your_secure_password_here',
+    password: process.env.DB_PASSWORD || 'your_secure_password',
     max: 20, // maximum number of clients in the pool
     idleTimeoutMillis: 30000, // how long a client is allowed to remain idle
     connectionTimeoutMillis: 2000, // how long to wait for a connection
